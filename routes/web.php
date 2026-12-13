@@ -1,0 +1,39 @@
+<?php
+
+use App\Http\Controllers\AuditRequestController;
+use App\Http\Controllers\QuoteRequestController;
+use App\Http\Controllers\ServiceController;
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'home')->name('home');
+
+Route::get('/servizi', [ServiceController::class, 'index'])->name('servizi');
+Route::get('/servizi/{slug}', [ServiceController::class, 'show'])->name('servizi.show');
+
+Route::view('/risultati', 'risultati')->name('risultati');
+Route::view('/garanzia', 'garanzia')->name('garanzia');
+
+Route::view('/audit', 'audit')->name('audit');
+Route::post('/audit', [AuditRequestController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('audit.store');
+
+Route::view('/preventivo', 'preventivo')->name('preventivo');
+Route::post('/preventivo', [QuoteRequestController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('preventivo.store');
+
+Route::view('/privacy', 'privacy')->name('privacy');
+
+/*
+| Varianti estetiche della home, per confrontare stili grafici.
+| Solo in locale: in produzione queste rotte non esistono.
+*/
+if (app()->environment('local')) {
+    Route::view('/varianti', 'varianti.index')->name('varianti');
+    Route::get('/varianti/{stile}', function (string $stile) {
+        abort_unless(array_key_exists($stile, config('varianti')), 404);
+
+        return view('varianti.'.$stile, ['stile' => $stile]);
+    })->name('varianti.show');
+}
