@@ -32,7 +32,7 @@ class QuoteRequestController extends Controller
             'email.email' => 'Questa email non sembra valida: controlla la chiocciola e il dominio.',
             'description.required' => 'Descrivi il progetto in qualche riga.',
             'description.min' => 'Aggiungi qualche dettaglio in più: almeno un paio di frasi.',
-            'privacy.accepted' => 'Serve il consenso al trattamento dei dati per risponderti.',
+            'privacy.accepted' => 'Conferma di aver letto l’informativa privacy.',
         ]);
 
         unset($data['privacy']);
