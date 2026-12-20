@@ -72,7 +72,7 @@
             name: 'Scrivi nome e cognome.',
             email: 'Scrivi la tua email, così sappiamo dove risponderti.',
             website: 'Scrivi l’indirizzo del sito o dello store da analizzare.',
-            privacy: 'Serve il consenso al trattamento dei dati.',
+            privacy: 'Conferma di aver letto l’informativa privacy.',
             project_type: 'Scegli il tipo di progetto.',
             description: 'Descrivi il progetto in qualche riga.',
         };

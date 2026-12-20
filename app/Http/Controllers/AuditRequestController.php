@@ -37,7 +37,7 @@ class AuditRequestController extends Controller
             'email.required' => 'Scrivi l’email a cui inviarti l’audit.',
             'email.email' => 'Questa email non sembra valida: controlla la chiocciola e il dominio.',
             'website.required' => 'Scrivi l’indirizzo del sito o dello store da analizzare.',
-            'privacy.accepted' => 'Serve il consenso al trattamento dei dati per analizzare il tuo account.',
+            'privacy.accepted' => 'Conferma di aver letto l’informativa privacy.',
         ]);
 
         unset($data['privacy']);
