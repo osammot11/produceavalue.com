@@ -19,7 +19,8 @@ class TrackPageView
 
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->isMethod('GET')) {
+        // Niente tracciamento sulla pagina riservata /admin.
+        if (! $request->isMethod('GET') || $request->is('admin', 'admin/*')) {
             return $next($request);
         }
 

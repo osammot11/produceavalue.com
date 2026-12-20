@@ -15,3 +15,8 @@ php artisan serve
 ```
 
 In locale `/varianti` elenca le varianti estetiche della home usate per scegliere lo stile.
+
+## Richieste ricevute
+
+Le richieste dei moduli Audit e Preventivo si leggono su `/admin`.
+La pagina esiste solo se nel `.env` è impostata `PAV_ADMIN_PASSWORD`; senza, risponde 404.
