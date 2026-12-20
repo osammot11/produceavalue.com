@@ -21,13 +21,20 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="preload" href="{{ asset('fonts/inter-tight-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}?v={{ filemtime(public_path('css/fonts.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
     <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body
+    @if (config('services.meta.pixel_id'))
+        data-pixel="{{ config('services.meta.pixel_id') }}"
+        data-pixel-view="{{ $metaPageViewId ?? '' }}"
+        @if (session('meta_lead_id')) data-pixel-lead="{{ session('meta_lead_id') }}" @endif
+    @endif
+    data-consent-version="{{ \App\Support\Consent::VERSION }}"
+    data-consent-days="{{ \App\Support\Consent::DAYS }}"
+>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
 
     @include('partials.nav')
@@ -37,6 +44,8 @@
     </main>
 
     @include('partials.footer', ['hidePs' => trim($__env->yieldContent('hide_ps')) === '1'])
+
+    @include('partials.consent')
 
     <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
 </body>

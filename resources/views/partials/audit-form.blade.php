@@ -70,7 +70,7 @@
         <div class="field" data-field="privacy">
             <label class="check">
                 <input type="checkbox" name="privacy" value="1" @checked(old('privacy')) required>
-                <span>Acconsento al trattamento dei dati per ricevere l’audit, come da <a href="{{ route('privacy') }}">informativa privacy</a>.</span>
+                <span>Ho letto l’<a href="{{ route('privacy') }}">informativa privacy</a>.</span>
             </label>
             @error('privacy')<p class="field__error">{{ $message }}</p>@enderror
         </div>

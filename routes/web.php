@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuditRequestController;
 use App\Http\Controllers\QuoteRequestController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\EnsurePavAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +27,9 @@ Route::post('/preventivo', [QuoteRequestController::class, 'store'])
     ->name('preventivo.store');
 
 Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/cookie', 'cookie')->name('cookie');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 /*
 | Pagina riservata per leggere le richieste ricevute.
