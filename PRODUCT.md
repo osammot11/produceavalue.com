@@ -14,7 +14,9 @@ Sito vetrina, modalità **Persuade**. Azione unica: **Richiedi l’audit gratuit
 Dottrina Sabri Suby (Obsidian Vault/Sabri Suby): diretta, specifica, proof come ricevuta (case study NO NDA con nomi e cifre), risk reversal con condizioni in chiaro, scarsità solo col motivo reale, P.S. finale. Mai cifre senza fonte.
 
 ## Mondo visivo
-Bento Grid (scelto il 2026-12-13 tra le varianti di /varianti; prima era brutalista, copia in backup-brutalista-2026-12-13/): ogni sezione è un mosaico di riquadri arrotondati (raggio 24px) su griglia a 12 colonne. Fondo #F4F4F2, riquadri bianchi e grigio #EAEAE6, un riquadro scuro #151514 e uno arancio #FF3D00 per sezione. Inter Tight per testi e titoli, Geist Mono per etichette e cifre di dettaglio. Niente foto finché il cliente non le fornisce.
+Bento Grid, ripulito il 2026-12-20: fondo bianco, testo fuori dai riquadri. I riquadri arrotondati (raggio 24px, griglia a 12 colonne) restano solo per cifre, casi clienti, moduli e inviti all’azione: grigio #F4F4F4, scuro #141414, arancio #FF3D00. Inter Tight per tutto. Niente foto finché il cliente non le fornisce.
+
+Da non usare mai: frecce su bottoni e link, puntini tra parole, occhielli sopra i titoli, fondi crema, corsivi nei titoli, icone scintilla, testo dentro schede, sezioni numerate, pallini pulsanti, aloni sfocati, bordi colorati a sinistra, tre schede con icona in fila, pillole sopra il titolo, la parola «reale», dati o grafici inventati, frasi di due parole, comparse allo scroll, dithering.
 
 ## Assunzioni
 Nessun logo, foto, email, telefono, P.IVA o indirizzo forniti: il sito non li stampa.

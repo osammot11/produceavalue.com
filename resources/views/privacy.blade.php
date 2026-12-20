@@ -7,7 +7,6 @@
 <section class="sec--legal sec--auto">
     <div class="wrap bento">
         <div class="t s4 t--grey" style="align-self:start">
-            <p class="k">Documenti</p>
             <p class="cap">Art. 13 del Regolamento UE 2016/679 (GDPR)</p>
             <p class="cap">Ultimo aggiornamento: 20 dicembre 2026</p>
         </div>
@@ -51,7 +50,7 @@
             <p>Se ritieni che il trattamento violi il GDPR puoi presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
             <p>Non prendiamo decisioni automatizzate con effetti giuridici o altrettanto rilevanti su di te. Se acconsenti ai cookie di marketing, Meta usa i dati per mostrarti annunci più pertinenti.</p>
 
-            <p style="margin-top:24px"><a class="link-arrow" href="{{ route('home') }}">Torna alla home</a></p>
+            <p style="margin-top:24px"><a class="link-u" href="{{ route('home') }}">Torna alla home</a></p>
         </article>
     </div>
 </section>

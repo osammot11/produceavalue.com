@@ -3,7 +3,7 @@
     <button class="consent__x" type="button" data-consent-reject aria-label="Chiudi e rifiuta i cookie non necessari">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
     </button>
-    <p class="k" id="consent-title">Cookie</p>
+    <p class="list-h" id="consent-title">Cookie</p>
     <p class="consent__txt">Usiamo cookie tecnici, sempre attivi, e, solo se accetti, il Meta Pixel e la Conversions API per misurare le campagne su Facebook e Instagram. <a href="{{ route('cookie') }}">Cookie policy</a></p>
 
     <form class="consent__prefs" data-consent-prefs hidden>

@@ -7,7 +7,6 @@
 <section class="sec--legal sec--auto">
     <div class="wrap bento">
         <div class="t s4 t--grey" style="align-self:start">
-            <p class="k">Documenti</p>
             <p class="cap">Provvedimento del Garante privacy del 10 giugno 2021 e Regolamento UE 2016/679 (GDPR)</p>
         </div>
         <article class="t s8 legal-t">
@@ -48,7 +47,7 @@
             <p style="margin-top:16px"><button class="btn btn--ghost btn--sm" type="button" data-consent-open>Apri le preferenze cookie</button></p>
             <p>Puoi anche cancellare i cookie dalle impostazioni del browser. Per il resto del trattamento dei dati vedi l’<a href="{{ route('privacy') }}">informativa privacy</a>.</p>
 
-            <p style="margin-top:24px"><a class="link-arrow" href="{{ route('home') }}">Torna alla home</a></p>
+            <p style="margin-top:24px"><a class="link-u" href="{{ route('home') }}">Torna alla home</a></p>
         </article>
     </div>
 </section>

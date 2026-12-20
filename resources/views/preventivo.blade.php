@@ -10,13 +10,12 @@
     <div class="wrap bento">
         <div class="t s5 h-main" style="--i:0; align-self:start">
             <div>
-                <p class="k">Preventivo per sviluppo su misura</p>
                 <h1 class="ph-title">Raccontaci il progetto. <em>Ti diciamo come lo costruiremmo.</em></h1>
             </div>
-            <p class="hero__sub" style="margin-top:20px">Funnel, biglietteria o e-commerce: descrivi cosa ti serve e cosa non funziona con lo strumento che usi oggi. Ti rispondiamo con le domande giuste e una proposta su misura.</p>
+            <p class="hero__sub">Funnel, biglietteria o e-commerce: descrivi cosa ti serve e cosa non funziona con lo strumento che usi oggi. Ti rispondiamo con le domande giuste e una proposta su misura.</p>
             <dl class="form-facts">
-                <div><dt>Ticketing Francigena</dt><dd>66 → 336</dd></div>
-                <div><dt>Commissioni di pagamento</dt><dd>−60%</dd></div>
+                <div><dt>Iscritti Francigena</dt><dd>+49%</dd></div>
+                <div><dt>Commissioni per biglietto</dt><dd>−79%</dd></div>
                 <div><dt>Velocità del sito</dt><dd>+86%</dd></div>
             </dl>
         </div>
@@ -24,9 +23,9 @@
         <div class="t s7 form-t" id="modulo" style="--i:1">
             @if (session('quote_sent'))
                 <div class="sent" role="status" tabindex="-1" data-sent>
-                    <p class="sent__k">Richiesta ricevuta.</p>
+                    <p class="sent__k">Abbiamo ricevuto la tua richiesta.</p>
                     <p class="sent__v">Leggiamo la descrizione del progetto e ti scriviamo per approfondire prima di mandarti la proposta.</p>
-                    <a class="link-arrow" href="{{ route('risultati') }}">Intanto guarda i risultati dei clienti</a>
+                    <a class="link-u" href="{{ route('risultati') }}">Intanto guarda i risultati dei clienti</a>
                 </div>
             @else
                 <form class="audit" method="POST" action="{{ route('preventivo.store') }}" novalidate data-steps="off">
@@ -95,27 +94,20 @@
 
 @php
     $dev = array_filter(config('pav.services'), fn ($s) => $s['group'] === 'sviluppo');
-    $spans = \App\Support\Bento::spans(count($dev));
-    $tones = ['', 't--dark', '', 't--grey'];
-    $i = 0;
 @endphp
 <section class="sec--catalog">
     <div class="wrap bento">
-        <div class="t s12 t--grey head-t">
+        <div class="t s12 head-t">
             <div>
-                <p class="k">Su misura</p>
-                <h2 class="sec__title">Cosa costruiamo.</h2>
+                <h2 class="sec__title">I progetti che costruiamo su misura.</h2>
             </div>
             <p class="lead">Quattro tipi di progetto, tutti scritti da zero e collegati direttamente ai provider di pagamento.</p>
         </div>
         @foreach ($dev as $slug => $s)
-            <a class="t s{{ $spans[$i] }} {{ $tones[$i % 4] }}" href="{{ route('servizi.show', $slug) }}" style="min-height:min(30vh, 260px)">
-                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-                <span class="k">{{ $s['nav'] }}</span>
-                <span class="svc__title">{{ strip_tags($s['title']) }}</span>
-                <span class="svc__note" style="font-size:15px; max-width:52ch">{{ $s['sub'] }}</span>
-            </a>
-            @php $i++; @endphp
+            <a class="s12 svc-row" href="{{ route('servizi.show', $slug) }}">
+                    <span class="svc-row__t">{{ $s['nav'] }}</span>
+                    <span class="svc-row__d">{{ $s['sub'] }}</span>
+                </a>
         @endforeach
     </div>
 </section>

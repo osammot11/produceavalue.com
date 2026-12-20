@@ -35,23 +35,19 @@
     <div class="wrap bento">
         <div class="t s12 head-t">
             <div>
-                <p class="k">Perché</p>
                 <h2 class="sec__title">Perché possiamo permetterci di garantire.</h2>
             </div>
-            <p class="lead">Non è generosità. È selezione.</p>
+            <p class="lead">Scegliamo solo progetti su cui il +25% è raggiungibile.</p>
         </div>
-        <div class="t s4 t--dark" style="min-height:min(36vh, 320px)">
-            <p class="spec-n">01</p>
+        <div class="t t--open s4">
             <h3 class="spec-t">Scegliamo noi i progetti</h3>
             <p class="spec-d">Prima di firmare analizziamo il tuo account a mano. Se non vediamo margine per il +25%, te lo diciamo e non firmiamo.</p>
         </div>
-        <div class="t s4 " style="min-height:min(36vh, 320px)">
-            <p class="spec-n">02</p>
+        <div class="t t--open s4">
             <h3 class="spec-t">Misuriamo da un numero scritto</h3>
             <p class="spec-d">La baseline la fissiamo insieme, per iscritto, prima di partire. Nessuna discussione su da dove si parte.</p>
         </div>
-        <div class="t s4 t--grey" style="min-height:min(36vh, 320px)">
-            <p class="spec-n">03</p>
+        <div class="t t--open s4">
             <h3 class="spec-t">Controlliamo tutto il percorso</h3>
             <p class="spec-d">Campagne, creatività, funnel ed email li gestiamo noi. Rispondiamo di un risultato che dipende da noi.</p>
         </div>
@@ -60,27 +56,22 @@
 
 <section class="sec--nope">
     <div class="wrap bento">
-        <div class="t s12 t--grey head-t">
+        <div class="t s12 head-t">
             <div>
-                <p class="k">Selezione</p>
                 <h2 class="sec__title">Quattro richieste a cui diciamo di no.</h2>
             </div>
             <p class="lead">La garanzia funziona solo se possiamo mantenerla. Per questo una parte delle richieste la rifiutiamo.</p>
         </div>
-        <div class="t t--dark s6">
-            <span class="nope-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <div class="t t--open s6">
             <p class="nope-t"><b>Chi non ha mai fatto pubblicità.</b> Senza una baseline non c’è niente da migliorare del 25%.</p>
         </div>
-        <div class="t t--dark s6">
-            <span class="nope-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <div class="t t--open s6">
             <p class="nope-t"><b>Chi vuole approvare ogni creatività.</b> Senza controllo operativo non garantiamo nulla.</p>
         </div>
-        <div class="t t--dark s6">
-            <span class="nope-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
-            <p class="nope-t"><b>Chi cerca un contratto mese per mese.</b> Novanta giorni sono il minimo per misurare un risultato vero.</p>
+        <div class="t t--open s6">
+            <p class="nope-t"><b>Chi cerca un contratto mese per mese.</b> Novanta giorni sono il minimo per misurare un risultato.</p>
         </div>
-        <div class="t t--dark s6">
-            <span class="nope-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <div class="t t--open s6">
             <p class="nope-t"><b>Chi sceglie l’agenzia che costa meno.</b> Non siamo noi. In cambio, il rischio è nostro.</p>
         </div>
     </div>
@@ -91,7 +82,7 @@
     'faq' => [
         ['Cosa intendete per ROAS globale?', 'Il fatturato totale dello store diviso la spesa pubblicitaria totale, nello stesso periodo. Non il ROAS che Ads Manager si attribuisce: quello che vedi in cassa. Lo fissiamo per iscritto prima di partire.'],
         ['Se non arrivate al risultato, cosa succede?', 'Per gli e-commerce e le agenzie ti rimborsiamo tutta la fee dei 90 giorni. Per la lead generation la fee si azzera e continuiamo a lavorare gratis finché non arriviamo al +25%.'],
-        ['Perché serve il contratto trimestrale?', 'Perché in meno di tre mesi non si separa un risultato vero da una settimana fortunata. Con un trimestre il numero è nostro, nel bene e nel male.'],
+        ['Perché serve il contratto trimestrale?', 'Perché in meno di tre mesi non si separa un risultato da una settimana fortunata. Con un trimestre il numero è nostro, nel bene e nel male.'],
         ['E se l’audit dice che non potete aiutarmi?', 'Te lo diciamo in call, con i motivi. Gli errori che abbiamo trovato restano tuoi.'],
     ],
 ])

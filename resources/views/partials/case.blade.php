@@ -2,13 +2,12 @@
 <article class="t {{ $span ?? 's6' }} {{ $tone ?? '' }} {{ !empty($detailed) ? 'case--detailed' : '' }}">
     <header class="case__head">
         <h3 class="case__name">{{ $case['name'] }}</h3>
-        <span class="k" style="text-align:right">{{ $case['service'] }}</span>
     </header>
     <p class="case__what">{{ $case['what'] }}</p>
-    <p class="case__value" data-tally>{{ $case['headline']['value'] }}</p>
+    <p class="case__value">{{ $case['headline']['value'] }}</p>
     <p class="case__label">{{ $case['headline']['label'] }}</p>
     @if (!empty($compare))
-        <div class="compare" aria-hidden="true"><span style="height:max(20%, 24px)">66</span><span class="now" style="height:100%">336</span></div>
+        <div class="compare" aria-hidden="true"><span style="height:67.1%">1.008</span><span class="now" style="height:100%">1.502</span></div>
     @endif
     @if (!empty($detailed))
         <p class="case__story">{{ $case['story'] }}</p>
@@ -18,5 +17,7 @@
             <div><dt>{{ $k }}</dt><dd>{{ $v }}</dd></div>
         @endforeach
     </dl>
-    <a class="case__link" href="{{ $case['url'] }}" target="_blank" rel="noopener">{{ $case['domain'] }} <svg class="ico-ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+    @if (!empty($case['url']))
+    <a class="case__link" href="{{ $case['url'] }}" target="_blank" rel="noopener">{{ $case['domain'] }}</a>
+    @endif
 </article>

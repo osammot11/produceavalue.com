@@ -13,13 +13,12 @@
     <div class="wrap bento">
         <div class="t {{ $facts ? 's8' : 's12' }} h-main" style="--i:0; {{ $facts ? 'grid-row: span '.count($facts) : '' }}">
             <div>
-                <p class="k">{{ $kicker }}</p>
                 <h1 class="ph-title">{!! $title !!}</h1>
             </div>
             <div>
                 <p class="hero__sub">{{ $sub }}</p>
                 <div class="hero__actions">
-                    <a class="btn" href="{{ $ctaUrl }}">{{ $ctaLabel }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                    <a class="btn" href="{{ $ctaUrl }}">{{ $ctaLabel }}</a>
                     @isset($secondary)
                         <a class="btn btn--ghost" href="{{ $secondary[1] }}">{{ $secondary[0] }}</a>
                     @endisset

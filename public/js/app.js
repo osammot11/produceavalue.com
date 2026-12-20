@@ -1,4 +1,4 @@
-/* Produce a Value — JS vanilla: menu, form audit a due passi, momento dei numeri, banner cookie e Meta Pixel. */
+/* Produce a Value — JS vanilla: menu, form audit a due passi, banner cookie e Meta Pixel. */
 (() => {
     const doc = document.documentElement;
 
@@ -129,25 +129,6 @@
 
     const sent = document.querySelector('[data-sent]');
     if (sent) sent.focus({ preventScroll: true });
-
-    /* ---- momento: i numeri dei casi salgono quando il loro gruppo entra ---- */
-    document.querySelectorAll('[data-moment="tally"]').forEach((tally) => {
-        tally.querySelectorAll('[data-tally]').forEach((el) => {
-            const span = document.createElement('span');
-            span.textContent = el.textContent;
-            el.textContent = '';
-            el.appendChild(span);
-        });
-        const reveal = () => tally.classList.add('is-in');
-        if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => {
-                if (entries.some((en) => en.isIntersecting)) { reveal(); io.disconnect(); }
-            }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
-            io.observe(tally);
-        } else {
-            reveal();
-        }
-    });
 
     /* ---- banner cookie + Meta Pixel ----
        Il Pixel parte solo dopo il consenso "marketing". La scelta sta nel cookie pav_consent

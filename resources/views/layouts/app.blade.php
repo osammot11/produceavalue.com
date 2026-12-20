@@ -11,7 +11,7 @@
     <meta name="description" content="{{ $description }}">
     <meta name="page-type" content="service">
     <meta name="site-kind" content="other">
-    <meta name="theme-color" content="#F4F4F2">
+    <meta name="theme-color" content="#FFFFFF">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="it_IT">
     <meta property="og:site_name" content="Produce a Value">
