@@ -3,15 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\QuoteRequest;
+use App\Services\MetaConversions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class QuoteRequestController extends Controller
 {
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, MetaConversions $meta): RedirectResponse
     {
         if (filled($request->input('azienda_web'))) {
             return redirect()->route('preventivo')->with('quote_sent', true);
@@ -55,6 +57,10 @@ class QuoteRequestController extends Controller
             }
         }
 
-        return redirect()->route('preventivo')->with('quote_sent', true);
+        // Lead: stesso event_id per Pixel (nella pagina di conferma) e Conversions API.
+        $leadId = (string) Str::uuid();
+        $meta->send($request, 'Lead', $leadId, ['email' => $quote->email, 'name' => $quote->name]);
+
+        return redirect()->route('preventivo')->with(['quote_sent' => true, 'meta_lead_id' => $leadId]);
     }
 }

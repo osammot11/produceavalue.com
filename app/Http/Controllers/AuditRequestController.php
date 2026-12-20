@@ -3,15 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditRequest;
+use App\Services\MetaConversions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuditRequestController extends Controller
 {
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, MetaConversions $meta): RedirectResponse
     {
         // Honeypot: i bot compilano il campo nascosto, le persone no.
         if (filled($request->input('azienda_web'))) {
@@ -55,7 +57,11 @@ class AuditRequestController extends Controller
             }
         }
 
-        return redirect()->route('audit')->with('audit_sent', true);
+        // Lead: stesso event_id per Pixel (nella pagina di conferma) e Conversions API.
+        $leadId = (string) Str::uuid();
+        $meta->send($request, 'Lead', $leadId, ['email' => $audit->email, 'name' => $audit->name]);
+
+        return redirect()->route('audit')->with(['audit_sent' => true, 'meta_lead_id' => $leadId]);
     }
 
     private function summary(AuditRequest $audit): string
