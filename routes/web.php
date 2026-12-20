@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuditRequestController;
 use App\Http\Controllers\QuoteRequestController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Middleware\EnsurePavAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -24,6 +26,24 @@ Route::post('/preventivo', [QuoteRequestController::class, 'store'])
     ->name('preventivo.store');
 
 Route::view('/privacy', 'privacy')->name('privacy');
+
+/*
+| Pagina riservata per leggere le richieste ricevute.
+| Attiva solo se PAV_ADMIN_PASSWORD è impostata nel .env.
+*/
+Route::prefix('admin')->name('admin')->group(function () {
+    Route::get('/accesso', [AdminController::class, 'loginForm'])->name('.login');
+    Route::post('/accesso', [AdminController::class, 'login'])
+        ->middleware('throttle:5,1')
+        ->name('.login.store');
+
+    Route::middleware(EnsurePavAdmin::class)->group(function () {
+        Route::get('/', [AdminController::class, 'index'])->name('');
+        Route::get('/audit/{audit}', [AdminController::class, 'audit'])->name('.audit');
+        Route::get('/preventivi/{quote}', [AdminController::class, 'quote'])->name('.quote');
+        Route::post('/esci', [AdminController::class, 'logout'])->name('.logout');
+    });
+});
 
 /*
 | Varianti estetiche della home, per confrontare stili grafici.

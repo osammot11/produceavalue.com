@@ -12,6 +12,9 @@ return [
 
     'notify_email' => env('PAV_NOTIFY_EMAIL'),
 
+    // Password della pagina riservata /admin (vuota = pagina disattivata).
+    'admin_password' => env('PAV_ADMIN_PASSWORD'),
+
     /* ------------------------------------------------------------------ form */
 
     'business_types' => [
