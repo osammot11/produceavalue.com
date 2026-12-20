@@ -35,6 +35,8 @@
         <div class="t s12 t--grey foot__legal">
             <span>© {{ date('Y') }} Produce a Value</span>
             <a href="{{ route('privacy') }}">Privacy</a>
+            <a href="{{ route('cookie') }}">Cookie</a>
+            <button class="foot__link" type="button" data-consent-open>Preferenze cookie</button>
             <span>I nomi dei brand citati appartengono ai rispettivi proprietari.</span>
         </div>
     </div>

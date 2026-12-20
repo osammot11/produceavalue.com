@@ -1,4 +1,4 @@
-/* Produce a Value — JS vanilla: menu, form audit a due passi, momento dei numeri. */
+/* Produce a Value — JS vanilla: menu, form audit a due passi, momento dei numeri, banner cookie e Meta Pixel. */
 (() => {
     const doc = document.documentElement;
 
@@ -148,4 +148,100 @@
             reveal();
         }
     });
+
+    /* ---- banner cookie + Meta Pixel ----
+       Il Pixel parte solo dopo il consenso "marketing". La scelta sta nel cookie pav_consent
+       ("<versione>.<marketing 0|1>.<timestamp>"), lo stesso che legge il server per la Conversions API
+       (app/Support/Consent.php). */
+    const body = document.body;
+    const banner = document.querySelector('[data-consent]');
+    const version = Number(body.dataset.consentVersion || 1);
+    const days = Number(body.dataset.consentDays || 180);
+    const COOKIE = 'pav_consent';
+
+    const readConsent = () => {
+        const raw = document.cookie.split('; ').find((c) => c.startsWith(COOKIE + '='));
+        if (!raw) return null;
+        const [v, m, t] = decodeURIComponent(raw.slice(COOKIE.length + 1)).split('.').map(Number);
+        if (v !== version || !t || Date.now() / 1000 - t > days * 86400) return null;
+        return { marketing: m === 1 };
+    };
+
+    const dropMetaCookies = () => {
+        const host = location.hostname;
+        const domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+        ['_fbp', '_fbc'].forEach((name) => domains.forEach((d) => {
+            document.cookie = name + '=; Max-Age=0; Path=/' + (d ? '; Domain=' + d : '');
+        }));
+    };
+
+    let pixelOn = false;
+    const loadPixel = () => {
+        const id = body.dataset.pixel;
+        if (!id || pixelOn) return;
+        pixelOn = true;
+        /* snippet ufficiale Meta, senza <noscript>: senza JS non c'è nemmeno consenso */
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+            t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+        }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('consent', 'grant');
+        window.fbq('init', id);
+        // stessi event_id della Conversions API: Meta conta ogni evento una volta sola
+        window.fbq('track', 'PageView', {}, body.dataset.pixelView ? { eventID: body.dataset.pixelView } : {});
+        if (body.dataset.pixelLead) window.fbq('track', 'Lead', {}, { eventID: body.dataset.pixelLead });
+    };
+
+    const saveConsent = (marketing) => {
+        const secure = location.protocol === 'https:' ? '; Secure' : '';
+        const value = [version, marketing ? 1 : 0, Math.floor(Date.now() / 1000)].join('.');
+        document.cookie = COOKIE + '=' + value + '; Max-Age=' + days * 86400 + '; Path=/; SameSite=Lax' + secure;
+        if (marketing) {
+            loadPixel();
+        } else {
+            if (pixelOn && window.fbq) window.fbq('consent', 'revoke');
+            dropMetaCookies();
+        }
+    };
+
+    if (banner) {
+        const prefs = banner.querySelector('[data-consent-prefs]');
+        const box = banner.querySelector('[data-consent-marketing]');
+        const custom = banner.querySelector('[data-consent-custom]');
+        const save = banner.querySelector('[data-consent-save]');
+        let opener = null;
+
+        const showPrefs = (open) => {
+            prefs.hidden = !open;
+            custom.hidden = open;
+            save.hidden = !open;
+        };
+        const openBanner = (withPrefs) => {
+            const current = readConsent();
+            box.checked = !!(current && current.marketing);
+            showPrefs(withPrefs);
+            banner.hidden = false;
+        };
+        const close = (marketing) => {
+            saveConsent(marketing);
+            banner.hidden = true;
+            if (opener) { opener.focus(); opener = null; }
+        };
+
+        banner.querySelectorAll('[data-consent-reject]').forEach((b) => b.addEventListener('click', () => close(false)));
+        banner.querySelector('[data-consent-accept]').addEventListener('click', () => close(true));
+        save.addEventListener('click', () => close(box.checked));
+        custom.addEventListener('click', () => { showPrefs(true); box.focus(); });
+
+        document.querySelectorAll('[data-consent-open]').forEach((b) => b.addEventListener('click', () => {
+            opener = b;
+            openBanner(true);
+            box.focus();
+        }));
+
+        const current = readConsent();
+        if (!current) openBanner(false);
+        else if (current.marketing) loadPixel();
+    }
 })();

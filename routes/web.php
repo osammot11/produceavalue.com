@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuditRequestController;
 use App\Http\Controllers\QuoteRequestController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -24,6 +25,9 @@ Route::post('/preventivo', [QuoteRequestController::class, 'store'])
     ->name('preventivo.store');
 
 Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/cookie', 'cookie')->name('cookie');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 /*
 | Varianti estetiche della home, per confrontare stili grafici.
