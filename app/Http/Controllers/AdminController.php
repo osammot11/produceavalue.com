@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditRequest;
+use App\Models\ConsultingRequest;
 use App\Models\QuoteRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -52,11 +53,13 @@ class AdminController extends Controller
 
     public function index(Request $request): View
     {
-        $tab = $request->query('tipo') === 'preventivi' ? 'preventivi' : 'audit';
+        $tab = in_array($request->query('tipo'), ['preventivi', 'consulenze'], true) ? $request->query('tipo') : 'audit';
 
-        $items = $tab === 'audit'
-            ? AuditRequest::latest()->paginate(25)->withQueryString()
-            : QuoteRequest::latest()->paginate(25)->withQueryString();
+        $items = match ($tab) {
+            'preventivi' => QuoteRequest::latest()->paginate(25)->withQueryString(),
+            'consulenze' => ConsultingRequest::latest()->paginate(25)->withQueryString(),
+            default => AuditRequest::latest()->paginate(25)->withQueryString(),
+        };
 
         return view('admin.index', [
             'tab' => $tab,
@@ -64,6 +67,7 @@ class AdminController extends Controller
             'counts' => [
                 'audit' => AuditRequest::count(),
                 'preventivi' => QuoteRequest::count(),
+                'consulenze' => ConsultingRequest::count(),
             ],
         ]);
     }
@@ -100,6 +104,23 @@ class AdminController extends Controller
             ],
             'longLabel' => 'Descrizione',
             'long' => $quote->description,
+        ]);
+    }
+
+    public function consulting(ConsultingRequest $consulting): View
+    {
+        return view('admin.show', [
+            'tab' => 'consulenze',
+            'title' => 'Richiesta consulenza',
+            'item' => $consulting,
+            'rows' => [
+                'Nome' => $consulting->name,
+                'Email' => $consulting->email,
+                'Sito' => $consulting->website,
+                'Pacchetto' => $consulting->hours.' ore, '.number_format($consulting->price, 0, ',', '.').' € + IVA',
+            ],
+            'longLabel' => 'Su cosa vuole lavorare',
+            'long' => $consulting->topic,
         ]);
     }
 }

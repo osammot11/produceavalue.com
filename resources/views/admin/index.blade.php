@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', $tab === 'audit' ? 'Richieste audit' : 'Richieste preventivo')
+@section('title', ['audit' => 'Richieste audit', 'preventivi' => 'Richieste preventivo', 'consulenze' => 'Richieste consulenza'][$tab])
 
 @section('content')
 <div class="adm__bar">
@@ -14,6 +14,7 @@
 <nav class="adm__tabs" aria-label="Tipo di richiesta">
     <a class="adm__tab" href="{{ route('admin') }}" @if($tab === 'audit') aria-current="page" @endif>Audit ({{ $counts['audit'] }})</a>
     <a class="adm__tab" href="{{ route('admin', ['tipo' => 'preventivi']) }}" @if($tab === 'preventivi') aria-current="page" @endif>Preventivi ({{ $counts['preventivi'] }})</a>
+    <a class="adm__tab" href="{{ route('admin', ['tipo' => 'consulenze']) }}" @if($tab === 'consulenze') aria-current="page" @endif>Consulenze ({{ $counts['consulenze'] }})</a>
 </nav>
 
 <div class="t">
@@ -26,18 +27,18 @@
                     <th>Data</th>
                     <th>Nome</th>
                     <th class="adm__hide-sm">Email</th>
-                    <th class="adm__hide-sm">{{ $tab === 'audit' ? 'Sito' : 'Progetto' }}</th>
+                    <th class="adm__hide-sm">{{ ['audit' => 'Sito', 'preventivi' => 'Progetto', 'consulenze' => 'Pacchetto'][$tab] }}</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($items as $item)
-                    @php($url = $tab === 'audit' ? route('admin.audit', $item) : route('admin.quote', $item))
+                    @php($url = match ($tab) { 'preventivi' => route('admin.quote', $item), 'consulenze' => route('admin.consulting', $item), default => route('admin.audit', $item) })
                     <tr>
                         <td class="adm__muted">{{ $item->created_at->timezone('Europe/Rome')->format('d/m/Y H:i') }}</td>
                         <td><a href="{{ $url }}">{{ $item->name }}</a></td>
                         <td class="adm__hide-sm">{{ $item->email }}</td>
                         <td class="adm__hide-sm">
-                            {{ $tab === 'audit' ? $item->website : config('pav.project_types.'.$item->project_type, $item->project_type) }}
+                            @if ($tab === 'audit') {{ $item->website }} @elseif ($tab === 'consulenze') {{ $item->hours }} ore @else {{ config('pav.project_types.'.$item->project_type, $item->project_type) }} @endif
                         </td>
                     </tr>
                 @endforeach

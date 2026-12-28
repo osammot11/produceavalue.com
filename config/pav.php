@@ -38,6 +38,19 @@ return [
         'ecommerce-custom' => 'E-commerce custom',
     ],
 
+    /* ----------------------------------------------------- consulenza a ore */
+    // Prezzi IVA esclusa. Ogni pacchetto costa meno all'ora del precedente.
+    'consulting' => [
+        'hour_price' => 297,
+        'packages' => [
+            1 => 297,
+            3 => 797,
+            9 => 2197,
+            30 => 6497,
+            60 => 11997,
+        ],
+    ],
+
     /* ------------------------------------------------------------ case study */
 
     'cases' => [

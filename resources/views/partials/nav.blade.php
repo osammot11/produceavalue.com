@@ -41,6 +41,7 @@
                 </div>
             </div>
             <a class="nav__item" href="{{ route('risultati') }}" @if(request()->routeIs('risultati')) aria-current="page" @endif>Risultati</a>
+            <a class="nav__item" href="{{ route('consulenza') }}" @if(request()->routeIs('consulenza')) aria-current="page" @endif>Consulenza</a>
             <a class="nav__item" href="{{ route('garanzia') }}" @if(request()->routeIs('garanzia')) aria-current="page" @endif>Garanzia</a>
             <a class="btn btn--sm nav__cta" href="{{ route('audit') }}">Richiedi l’audit gratuito</a>
         </nav>

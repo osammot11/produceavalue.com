@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="adm__bar">
-    <a style="color:var(--ink);font-weight:600" href="{{ route('admin', $tab === 'preventivi' ? ['tipo' => 'preventivi'] : []) }}">Torna all’elenco</a>
+    <a style="color:var(--ink);font-weight:600" href="{{ route('admin', $tab === 'audit' ? [] : ['tipo' => $tab]) }}">Torna all’elenco</a>
 </div>
 
 <article class="t">

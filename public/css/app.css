@@ -460,3 +460,20 @@ main > section:first-child { padding-top: 8px; }
     .consent { animation: consent-in .35s var(--ease) both; }
     @keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
 }
+
+/* consulenza a ore: pacchetti */
+.pack-t { gap: 22px; min-height: 340px; }
+.pack-t__h { font: 600 clamp(20px, 1.6vw, 24px)/1.15 var(--sans); letter-spacing: -.02em; }
+.pack-t .big { font-size: clamp(40px, 4vw, 60px); }
+.pack-t .cap { margin-top: 6px; }
+.pack-t__rows { display: grid; font-size: 15px; font-variant-numeric: tabular-nums; }
+.pack-t__rows div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.pack-t__rows dt { color: var(--muted); }
+.pack-t__rows dd { font-weight: 600; text-align: right; }
+.t--grey .pack-t__rows div { border-color: #DEDEDE; }
+.t--dark .pack-t__rows div { border-color: #2E2E2E; }
+.t--dark .pack-t__rows dt { color: var(--on-dark-muted); }
+.t--orange .pack-t__rows div { border-color: rgba(255,255,255,.3); }
+.t--orange .pack-t__rows dt { color: rgba(255,255,255,.88); }
+.pack-t__btn { align-self: flex-start; }
+@media (max-width: 640px) { .pack-t { min-height: 0; } .pack-t__btn { align-self: stretch; } }

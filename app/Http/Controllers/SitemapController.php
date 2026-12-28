@@ -12,7 +12,7 @@ class SitemapController extends Controller
         $urls = collect(['home', 'servizi'])
             ->map(fn ($name) => route($name))
             ->merge(collect(array_keys(config('pav.services')))->map(fn ($slug) => route('servizi.show', $slug)))
-            ->merge(collect(['risultati', 'garanzia', 'audit', 'preventivo', 'privacy', 'cookie'])->map(fn ($name) => route($name)));
+            ->merge(collect(['risultati', 'garanzia', 'audit', 'preventivo', 'consulenza', 'privacy', 'cookie'])->map(fn ($name) => route($name)));
 
         return response()
             ->view('sitemap', ['urls' => $urls])

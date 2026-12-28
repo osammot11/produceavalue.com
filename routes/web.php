@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuditRequestController;
+use App\Http\Controllers\ConsultingRequestController;
 use App\Http\Controllers\QuoteRequestController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SitemapController;
@@ -26,6 +27,11 @@ Route::post('/preventivo', [QuoteRequestController::class, 'store'])
     ->middleware('throttle:5,10')
     ->name('preventivo.store');
 
+Route::view('/consulenza', 'consulenza')->name('consulenza');
+Route::post('/consulenza', [ConsultingRequestController::class, 'store'])
+    ->middleware('throttle:5,10')
+    ->name('consulenza.store');
+
 Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/cookie', 'cookie')->name('cookie');
 
@@ -45,6 +51,7 @@ Route::prefix('admin')->name('admin')->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('');
         Route::get('/audit/{audit}', [AdminController::class, 'audit'])->name('.audit');
         Route::get('/preventivi/{quote}', [AdminController::class, 'quote'])->name('.quote');
+        Route::get('/consulenze/{consulting}', [AdminController::class, 'consulting'])->name('.consulting');
         Route::post('/esci', [AdminController::class, 'logout'])->name('.logout');
     });
 });

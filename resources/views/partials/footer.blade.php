@@ -31,6 +31,7 @@
             <a href="{{ route('garanzia') }}">Garanzia</a>
             <a href="{{ route('audit') }}">Audit gratuito</a>
             <a href="{{ route('preventivo') }}">Preventivo sviluppo</a>
+            <a href="{{ route('consulenza') }}">Consulenza a ore</a>
         </nav>
         <div class="s12 foot__legal">
             <span>© {{ date('Y') }} Produce a Value</span>

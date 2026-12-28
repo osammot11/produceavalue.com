@@ -75,6 +75,8 @@
             privacy: 'Conferma di aver letto l’informativa privacy.',
             project_type: 'Scegli il tipo di progetto.',
             description: 'Descrivi il progetto in qualche riga.',
+            hours: 'Scegli il pacchetto di ore.',
+            topic: 'Scrivi su cosa vuoi lavorare.',
         };
 
         const validate = (scope) => {
@@ -89,7 +91,7 @@
                 else if (i.type === 'checkbox') ok = i.checked;
                 else ok = i.value.trim() !== '';
                 let msg = ok ? '' : messages[name];
-                if (ok && name === 'description' && i.value.trim().length < 20) {
+                if (ok && (name === 'description' || name === 'topic') && i.value.trim().length < 20) {
                     msg = 'Aggiungi qualche dettaglio in più: almeno un paio di frasi.';
                 }
                 if (ok && name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim())) {

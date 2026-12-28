@@ -3,6 +3,7 @@
     $ctaMap = [
         'audit' => ['Richiedi l’audit gratuito', route('audit')],
         'preventivo' => ['Richiedi un preventivo', route('preventivo')],
+        'consulenza' => ['Scegli il pacchetto', '#pacchetti'],
     ];
     [$ctaLabel, $ctaUrl] = $ctaMap[$cta ?? 'audit'];
     if (($cta ?? '') === 'preventivo' && !empty($project)) { $ctaUrl .= '?progetto='.$project; }
