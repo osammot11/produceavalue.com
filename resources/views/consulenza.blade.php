@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Consulenza a ore con Tommaso Giovannoni — Produce a Value')
-@section('description', 'Consulenza diretta su Meta Ads, funnel, e-commerce e sviluppo. Pacchetti da 1, 3 o 9 ore: da 297 € a 244 € l’ora, IVA esclusa.')
+@section('description', 'Consulenza diretta su Meta Ads, funnel, e-commerce e sviluppo. Pacchetti da 1, 3 o 9 ore: da 297 € a 157 € l’ora, IVA esclusa.')
 @section('hide_ps', '1')
 
 @section('content')
