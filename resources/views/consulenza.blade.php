@@ -71,14 +71,14 @@
             <p class="lead mt">L’argomento lo scegli tu. Lavoriamo sui tuoi account e sui tuoi dati, in diretta, non su esempi presi da un corso.</p>
         </div>
         <div class="s7">
-            <ul class="lines">
-                <li>Rivediamo il tuo account Meta Ads campagna per campagna e decidiamo cosa spegnere, cosa scalare e cosa testare.</li>
-                <li>Prepariamo la strategia del prossimo lancio o della prossima promozione, con budget e creatività.</li>
-                <li>Correggiamo copy, angoli e creatività delle inserzioni prima che partano.</li>
-                <li>Analizziamo store, funnel e checkout e scegliamo i test da fare per primi.</li>
-                <li>Impostiamo campagne email e automazioni.</li>
-                <li>Formiamo la persona che nel tuo team gestisce le ads.</li>
-                <li>Risolviamo dubbi tecnici su Shopify, Laravel, pagamenti e tracciamento.</li>
+            <ul class="lines lines--ico">
+                <li>@include('partials.icon', ['name' => 'chart-column-increasing'])<span>Rivediamo il tuo account Meta Ads campagna per campagna e decidiamo cosa spegnere, cosa scalare e cosa testare.</span></li>
+                <li>@include('partials.icon', ['name' => 'rocket'])<span>Prepariamo la strategia del prossimo lancio o della prossima promozione, con budget e creatività.</span></li>
+                <li>@include('partials.icon', ['name' => 'pen-line'])<span>Correggiamo copy, angoli e creatività delle inserzioni prima che partano.</span></li>
+                <li>@include('partials.icon', ['name' => 'shopping-cart'])<span>Analizziamo store, funnel e checkout e scegliamo i test da fare per primi.</span></li>
+                <li>@include('partials.icon', ['name' => 'mail'])<span>Impostiamo campagne email e automazioni.</span></li>
+                <li>@include('partials.icon', ['name' => 'graduation-cap'])<span>Formiamo la persona che nel tuo team gestisce le ads.</span></li>
+                <li>@include('partials.icon', ['name' => 'code-xml'])<span>Risolviamo dubbi tecnici su Shopify, Laravel, pagamenti e tracciamento.</span></li>
             </ul>
         </div>
     </div>
