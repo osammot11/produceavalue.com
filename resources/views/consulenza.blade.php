@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Consulenza a ore con Tommaso Giovannoni — Produce a Value')
-@section('description', 'Consulenza diretta su Meta Ads, funnel, e-commerce e sviluppo. Pacchetti da 1, 3, 9, 30 o 60 ore: da 297 € a 200 € l’ora, IVA esclusa.')
+@section('description', 'Consulenza diretta su Meta Ads, funnel, e-commerce e sviluppo. Pacchetti da 1, 3 o 60 ore: da 297 € a 200 € l’ora, IVA esclusa.')
 @section('hide_ps', '1')
 
 @section('content')
@@ -10,7 +10,7 @@
     $packages = config('pav.consulting.packages');
     $eur = fn ($n) => number_format($n, 0, ',', '.').' €';
     $spans = \App\Support\Bento::spans(count($packages));
-    $tones = [1 => '', 3 => '', 9 => 't--grey', 30 => 't--dark', 60 => 't--orange'];
+    $tones = [1 => '', 3 => 't--grey', 60 => 't--orange'];
     $selected = (int) old('hours', request('pacchetto'));
     $bestHours = array_key_last($packages);
     $bestRate = round($packages[$bestHours] / $bestHours);
@@ -32,7 +32,7 @@
     <div class="wrap bento">
         <div class="t s12 head-t">
             <div>
-                <h2 class="sec__title">Cinque pacchetti, un solo prezzo pieno.</h2>
+                <h2 class="sec__title">Tre pacchetti, un solo prezzo pieno.</h2>
             </div>
             <p class="lead">L’ora singola costa {{ $eur($hourPrice) }}. Ogni pacchetto più grande abbassa il prezzo di ogni ora. Tutti i prezzi sono IVA esclusa.</p>
         </div>

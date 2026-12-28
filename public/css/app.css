@@ -477,3 +477,4 @@ main > section:first-child { padding-top: 8px; }
 .t--orange .pack-t__rows dt { color: rgba(255,255,255,.88); }
 .pack-t__btn { align-self: flex-start; }
 @media (max-width: 640px) { .pack-t { min-height: 0; } .pack-t__btn { align-self: stretch; } }
+@media (max-width: 1100px) { .pack-t:last-child:nth-child(even) { grid-column: span 12; } }
